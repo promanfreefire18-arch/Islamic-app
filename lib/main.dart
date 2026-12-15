@@ -1,41 +1,118 @@
-# Musfiq Islamic App
 
-A simple, ad-free Flutter starter project for an Android Islamic companion app.
+import 'package:flutter/material.dart';
 
-## Current starter features
-- Soft green, no-gradient interface
-- Home screen and bottom navigation
-- Quran, prayer, calendar and dua sections
-- Manual language selection: English, Bengali and Arabic
-- No advertising SDKs and no paid-subscription code
+void main() {
+  runApp(const MusfiqIslamicApp());
+}
 
-## Important: not a finished religious reference app
-This starter deliberately does **not** invent Quran text, prayer times, Hijri dates or Azan audio.
-Before public release, add and verify:
-1. Complete Quran text from a trusted, appropriately licensed source.
-2. Bengali/other-language translation and pronunciation reviewed by qualified references.
-3. Recitation audio from a source that permits redistribution or streaming.
-4. Location-based prayer calculations with a selectable calculation method and local Asr convention.
-5. Local notifications and user-controlled Azan settings.
-6. Hijri calendar handling that explains local moon-sighting differences.
-7. Privacy policy and permission disclosures if location/notifications are added.
+class MusfiqIslamicApp extends StatelessWidget {
+  const MusfiqIslamicApp({super.key});
 
-The current language picker is manual. Automatic device-locale detection and broader translations are still to be implemented.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Musfiq Islamic App',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF43866A),
+        ),
+        scaffoldBackgroundColor: const Color(0xFFF1F8F3),
+        useMaterial3: true,
+      ),
+      home: const HomePage(),
+    );
+  }
+}
 
-## Build
-Install Flutter SDK on a computer or use a trusted cloud Flutter build service.
-Then run:
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
 
-```bash
-flutter pub get
-flutter analyze
-flutter run
-flutter build apk --release
-```
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
 
-The APK will be created at:
-`build/app/outputs/flutter-apk/app-release.apk`
+class _HomePageState extends State<HomePage> {
+  int selectedIndex = 0;
 
-## GitHub upload note
-Upload source code only. Do not commit large audio/media files or generated build folders.
-Add a `.gitignore` before pushing.
+  final List<String> titles = [
+    'Home',
+    'Quran',
+    'Prayer',
+    'Calendar',
+    'Dua',
+  ];
+
+  final List<IconData> icons = [
+    Icons.home_rounded,
+    Icons.menu_book_rounded,
+    Icons.mosque_rounded,
+    Icons.calendar_month_rounded,
+    Icons.favorite_rounded,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Musfiq Islamic App',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: const Color(0xFFF1F8F3),
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.mosque_rounded,
+                size: 75,
+                color: Color(0xFF43866A),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                titles[selectedIndex],
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF285D47),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Welcome to Musfiq Islamic App',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                selectedIndex == 0
+                    ? 'Your Islamic companion.'
+                    : '${titles[selectedIndex]} section is coming soon.',
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: selectedIndex,
+        onDestinationSelected: (index) {
+          setState(() {
+            selectedIndex = index;
+          });
+        },
+        destinations: List.generate(
+          titles.length,
+          (index) => NavigationDestination(
+            icon: Icon(icons[index]),
+            label: titles[index],
+          ),
+        ),
+      ),
+    );
+  }
+}
