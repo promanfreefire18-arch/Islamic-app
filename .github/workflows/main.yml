@@ -1,3 +1,4 @@
+
 name: Build Musfiq Islamic App APK
 
 on:
@@ -29,6 +30,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Generate Android project files
+        run: flutter create --platforms=android --project-name musfiq_islamic_app .
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -40,4 +44,3 @@ jobs:
         with:
           name: Musfiq-Islamic-App-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          
